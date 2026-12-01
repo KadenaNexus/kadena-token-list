@@ -55,6 +55,20 @@ test('the committed list has the fields wallets rely on', () => {
     assert.ok(t.name && t.symbol);
     assert.equal(t.decimals, 12);
     assert.ok(t.logoURI === null || t.logoURI.startsWith('https://raw.githubusercontent.com/KadenaNexus/kadena-token-list/main/logos/'));
+    assert.ok([null, 'contract', 'requested'].includes(t.logoSource));
+    assert.equal(t.logoSource === null, t.logoURI === null);
     assert.equal(typeof t.buyerChecks.passed, 'boolean');
+  }
+});
+
+test('logo requests point at existing small PNGs', async () => {
+  const { readFileSync, existsSync, statSync } = await import('node:fs');
+  const f = JSON.parse(readFileSync(new URL('../logo-requests.json', import.meta.url), 'utf8'));
+  for (const l of f.logos) {
+    assert.match(l.contract, /^n_[0-9a-f]{40}\.[\w-]+$/);
+    assert.match(l.file, /^[\w.-]+\.png$/);
+    const p = new URL(`../logos/${l.file}`, import.meta.url);
+    assert.ok(existsSync(p), l.file);
+    assert.ok(statSync(p).size < 100000, `${l.file} is over 100 kB`);
   }
 });

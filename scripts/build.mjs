@@ -10,6 +10,10 @@ import {
 const root = new URL('..', import.meta.url);
 const path = (p) => new URL(p, root);
 const hidden = new Set(JSON.parse(readFileSync(path('hidden.json'), 'utf8')).hidden.map((h) => h.contract));
+// Logos added at the creator's request for tokens launched without one.
+const requested = new Map(JSON.parse(readFileSync(path('logo-requests.json'), 'utf8')).logos
+  .filter((l) => /^[\w.-]+\.png$/.test(l.file || '') && existsSync(path(`logos/${l.file}`)))
+  .map((l) => [l.contract, l.file]));
 
 const names = await read(`(${REGISTRY}.list-tokens)`);
 const rows = [];
@@ -40,6 +44,11 @@ for (const row of rows.sort((a, b) => String(a.created).localeCompare(String(b.c
     if (!existsSync(target) || !readFileSync(target).equals(png)) writeFileSync(target, png);
     logoURI = `${RAW_BASE}/logos/${file}`;
   }
+  let logoSource = logoURI ? 'contract' : null;
+  if (!logoURI && requested.has(module)) {
+    logoURI = `${RAW_BASE}/logos/${requested.get(module)}`;
+    logoSource = 'requested';
+  }
 
   const checks = await buyerChecks({ module, creator: row.creator, supply: p.supply, supplyChain: p.supplyChain });
   tokens.push({
@@ -49,6 +58,7 @@ for (const row of rows.sort((a, b) => String(a.created).localeCompare(String(b.c
     decimals: 12,
     description: p.description || '',
     logoURI,
+    logoSource,
     supplyChain: p.supplyChain,
     chains: p.chains,
     totalSupply: p.supply,

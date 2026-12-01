@@ -3,7 +3,7 @@
   "description": "Tokens launched with TokenGo (tokengo.kadena.ws): unchanged TokenGo contracts registered by their creator. Generated from the Kadena chain every hour.",
   "network": "mainnet01",
   "version": 1,
-  "count": 3,
+  "count": 4,
   "tokens": [
     {
       "contract": "n_f5d322747da08693718b6d25e48b087c58b40f8e.linx-test-3",
@@ -12,6 +12,7 @@
       "decimals": 12,
       "description": "Testing ",
       "logoURI": "https://raw.githubusercontent.com/KadenaNexus/kadena-token-list/main/logos/linx-test-3-f5d322.png",
+      "logoSource": "contract",
       "supplyChain": "2",
       "chains": [
         "2"
@@ -36,6 +37,7 @@
       "decimals": 12,
       "description": "Fun",
       "logoURI": "https://raw.githubusercontent.com/KadenaNexus/kadena-token-list/main/logos/abdi-49a79e.png",
+      "logoSource": "contract",
       "supplyChain": "2",
       "chains": [
         "2"
@@ -60,6 +62,7 @@
       "decimals": 12,
       "description": "PASCAL is a community-driven meme token inspired by Pascal and the Kadena ecosystem.  Built on Kadena, PASCAL represents the spirit of innovation, community, and the people who contribute to making blockchain technology better.  No promises. No hype. Just community, code, and Kad",
       "logoURI": "https://raw.githubusercontent.com/KadenaNexus/kadena-token-list/main/logos/pascal-9efbab.png",
+      "logoSource": "contract",
       "supplyChain": "2",
       "chains": [
         "2"
@@ -70,6 +73,33 @@
       "template": "tokengo-v2",
       "links": {},
       "tokenPage": "https://tokengo.kadena.ws/token/n_9efbab7200b92420d36b21bc3b497da5bf7b5cba.pascal",
+      "buyerChecks": {
+        "passed": false,
+        "lockedShare": 0,
+        "lockedUntil": null,
+        "creatorFreeShare": 0
+      }
+    },
+    {
+      "contract": "n_9a475623f74e4caac7f2bc2a21f61b318bce23fe.chainy",
+      "name": "Chainy",
+      "symbol": "KCD",
+      "decimals": 12,
+      "description": "KADENA'S CHAIN DRAGON ",
+      "logoURI": "https://raw.githubusercontent.com/KadenaNexus/kadena-token-list/main/logos/chainy-9a4756.png",
+      "logoSource": "requested",
+      "supplyChain": "2",
+      "chains": [
+        "2"
+      ],
+      "totalSupply": 3114000000,
+      "creator": "k:ae7b938733e877ec7fd7147695d3c424ec9efa578f062e1fedd52c6045f1179b",
+      "launched": "2026-12-01T02:59:04.255660Z",
+      "template": "tokengo-v2",
+      "links": {
+        "website": "https://youtube.com/shorts/IPXa8OAlOWw?si=29C-xEDiZk5Uu_jX"
+      },
+      "tokenPage": "https://tokengo.kadena.ws/token/n_9a475623f74e4caac7f2bc2a21f61b318bce23fe.chainy",
       "buyerChecks": {
         "passed": false,
         "lockedShare": 0,

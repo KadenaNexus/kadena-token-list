@@ -7,6 +7,8 @@ export interface KadenaListedToken {
   decimals: number;
   description: string;
   logoURI: string | null;
+  /** "contract": stored in the token contract; "requested": added by Kadena Nexus at the creator's request. */
+  logoSource: 'contract' | 'requested' | null;
   supplyChain: string;
   chains: string[];
   totalSupply: number;

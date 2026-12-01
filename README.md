@@ -33,6 +33,7 @@ A filled-in sample in the same format, using two TokenGo test tokens, is in [`to
       "decimals": 12,
       "description": "…",
       "logoURI": "https://raw.githubusercontent.com/KadenaNexus/kadena-token-list/main/logos/tokengo-anchor-af86b3.png",
+      "logoSource": "contract",
       "supplyChain": "2",
       "chains": ["2"],
       "totalSupply": 1000000,
@@ -51,6 +52,7 @@ A filled-in sample in the same format, using two TokenGo test tokens, is in [`to
 - **`chains`** are the chains the token is deployed on; **`supplyChain`** holds the supply at launch.
 - **`decimals`** is the precision of every TokenGo token (12).
 - **`logoURI`** is `null` when the token has no logo.
+- **`logoSource`** is `"contract"` for the logo stored in the token contract, or `"requested"` for a logo Kadena Nexus added at the creator's request because the token was launched without one (listed in [`logo-requests.json`](logo-requests.json)); `null` with no logo.
 - **`buyerChecks.passed`** is the same rule as the "Buyer checks passed" badge on TokenGo: at least 80% of the Mercatus pool locked in the TokenGo locker by locks made for 90 days or more (or forever) with more than 30 days left, and the creator holding 20% or less of the supply freely. A wallet can choose to show only those tokens. `lockedShare` is the share of pool liquidity locked now, `lockedUntil` the earliest unlock date (or `"forever"`), and `creatorFreeShare` the share of supply in the creator's wallet that is not vesting.
 
 ## Which tokens are listed
@@ -60,7 +62,7 @@ Every token in the TokenGo registry (`n_f60324bfd1bfa96d6e82e8357a077a2bc67d59e8
 1. **Unchanged TokenGo contract.** The code on chain is exactly what the TokenGo template in [`templates/`](templates/) renders from the token's own name, symbol, supply and links: fixed supply minted once, no mint or admin functions, no pause, blacklist or transfer tax. Nobody can change it.
 2. **Registered by its creator.** The account that registered the token owns the namespace the contract was deployed in.
 
-Name, symbol, description, logo and links come from the token's own contract (`general-info`); they are fixed at launch and cannot be edited later.
+Name, symbol, description, logo and links come from the token's own contract (`general-info`); they are fixed at launch and cannot be edited later. The one exception is a logo for a token launched without one, added on the creator's request through [`logo-requests.json`](logo-requests.json); it never replaces a logo stored in the contract.
 
 Tokens reported as scams can be kept off the list in [`hidden.json`](hidden.json).
 

@@ -1,0 +1,6 @@
+{
+  "about": "Logos added by Kadena Nexus at the creator's request, for TokenGo tokens launched without a logo in their contract. Used only when the contract has no logo; the contract logo always wins. Add an entry and put the PNG (square, at most 256 x 256 px, under 100 kB) in logos/.",
+  "logos": [
+    { "contract": "n_9a475623f74e4caac7f2bc2a21f61b318bce23fe.chainy", "file": "chainy-9a4756.png", "added": "2026-12-01" }
+  ]
+}
